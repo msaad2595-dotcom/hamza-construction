@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+  <title>Hamza Construction — Hyderabad Landmark Builders &amp; Civil Engineers</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b111e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #8b1e1e;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #c2410c;
+      }
+    }
+    
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      background-clip: text;
+-webkit-background-clip: text;
+
+-webkit-text-fill-color: transparent;
+color: transparent;
+    }
+    .crimson-gradient-text {
+      background: linear-gradient(135deg, #b91c1c 0%, #e11d48 50%, #991b1b 100%);
+      background-clip: text;
+-webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .architectural-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+    .architectural-grid-light {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    }
+    .dark-glass-card {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    /* Animation Viewport Container */
+    .animation-viewport {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      min-height: 500px;
+      background-color: #000;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    @media (min-width: 768px) {
+      .animation-viewport {
+        height: calc(100vh - 114px);
+        min-height: 580px;
+      }
+    }
+    
+    #canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    
+    /* Custom Scrubber Styling */
+    .scrubber-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+    .scrubber-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+    .scrubber-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.3);
+    }
+    
+    /* Before / After Slider */
+    .ba-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      user-select: none;
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .ba-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-after-layer {
+      z-index: 2;
+      width: 50%;
+      overflow: hidden;
+    }
+    .ba-slider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #f59e0b;
+      z-index: 10;
+      cursor: ew-resize;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+    }
+    .ba-slider-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #0b111e;
+      border: 2px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f59e0b;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "brand-red": "#8B1E1E",
+            "brand-red-dark": "#6F1515",
+            "brand-red-light": "#B91C1C",
+            "brand-gold": "#D97706",
+            "brand-gold-light": "#F59E0B",
+            "brand-charcoal": "#0B111E",
+            "brand-slate": "#1E293B",
+            "brand-surface": "#F8FAFC",
+            "brand-card": "#FFFFFF",
+            "brand-border": "#E2E8F0"
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            serif: ['Cinzel', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-brand-surface font-sans text-slate-800 antialiased selection:bg-brand-red selection:text-white pb-20 md:pb-0">
+
+  <!-- ======================================================================
+       1. TOP ANNOUNCEMENT BAR (HYDERABAD REGISTRATION & DIRECT HOTLINE)
+       ====================================================================== -->
+  <div class="bg-brand-charcoal border-b border-white/10 text-white/90 text-xs py-2 px-4 relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-red/40 border border-brand-red text-amber-300 font-semibold tracking-wide text-[11px] uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+          GHMC &amp; HMDA Approved Civil Firm
+        </span>
+        <span class="text-white/70 hidden md:inline">•</span>
+        <span class="text-white/80 hidden md:inline">Aghapura, Nampally, Hyderabad, Telangana</span>
+        <span class="text-white/70 hidden lg:inline">•</span>
+        <span class="text-amber-400 font-medium hidden lg:inline">ISO 9001:2015 Structural Quality Audited</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-medium">
+        <!-- DIAL PAD TRIGGER -->
+        <a class="flex items-center gap-1.5 text-white/90 hover:text-amber-300 transition-colors" href="tel:+918328168339" title="Tap to Call Now">
+          <span class="material-symbols-outlined text-sm text-brand-gold-light">call</span>
+          <span>+91 8328168339</span>
+        </a>
+        <span class="text-white/30">|</span>
+        <a class="flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors" href="https://wa.me/918328168339?text=Hello%20Hamza%20Construction,%20I%20would%20like%20to%20consult%20about%20a%20project." rel="noopener noreferrer" target="_blank">
+          <span class="material-symbols-outlined text-sm">chat</span>
+          <span>WhatsApp Quick Help</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. MAIN NAVIGATION BAR WITH OFFICIAL BRAND LOGO
+       ====================================================================== -->
+  <header class="sticky top-0 w-full z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.06)] transition-all" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- LOGO & BRAND IDENTITY -->
+      <a class="flex items-center gap-3.5 group" href="#">
+        <div class="relative w-12 h-12 rounded-xl bg-white p-1 shadow-md border border-slate-200/80 group-hover:scale-105 transition-transform overflow-hidden flex items-center justify-center">
+          <img alt="Hamza Construction Logo" class="w-full h-full object-contain filter drop-shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy8Jlv1SoHo49Oh9Gs66v-4beBrZOZy-JcewKLbAG89xtncTmhPxBNu11T2EX-O0PNXCHUbgqwLJBjcqQtfHCkSxEGzB2Xd-V8X-MU7xYJsUUuLpg-_Ggzla0dWzOKMieSSI8KQL1CdVIvIpqiv6uvO2nXSfZaAgE-v8zvaiz8BhJDp9oRXIEQvgNlfyz7MeAafyuBhzmS9Dh6KipGw3gW4-ctVWNejgXzA5XLbjMlrNTcjTW_5tBHOQ"/>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-display font-extrabold text-xl lg:text-2xl tracking-tight text-slate-950 group-hover:text-brand-red transition-colors">
+              HAMZA
+            </span>
+            <span class="font-display font-semibold text-xs lg:text-sm tracking-widest text-brand-red uppercase">
+              CONSTRUCTION
+            </span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-500 tracking-wider uppercase font-sans">
+            Building Dreams • Creating Landmarks
+          </span>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAVIGATION -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+        <a class="px-3.5 py-2 rounded-lg text-sm font-semibold text-brand-red bg-brand-red/5 transition-colors" href="#animationViewport">Timelapse</a>
+        <a class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-red hover:bg-slate-50 transition-colors" href="#overview">Overview</a>
+        <a class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-red hover:bg-slate-50 transition-colors flex items-center gap-1" href="#estimator">
+          <span>Cost Estimator</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-100 text-amber-800 uppercase">Interactive</span>
+        </a>
+        <a class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-red hover:bg-slate-50 transition-colors" href="#transformation">Before &amp; After</a>
+        <a class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-red hover:bg-slate-50 transition-colors" href="#portfolio">Landmarks</a>
+        <a class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-red hover:bg-slate-50 transition-colors" href="#services">Services</a>
+        <a class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-red hover:bg-slate-50 transition-colors" href="#contact">Contact</a>
+      </nav>
+
+      <!-- CTA ACTION BUTTONS -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- DIRECT PHONE DIALER BUTTON -->
+        <a class="inline-flex items-center justify-center h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-brand-red/10 border border-brand-red/30 text-brand-red hover:bg-brand-red hover:text-white transition-all shadow-sm" href="tel:+918328168339" title="Call Now (Opens Phone Dial Pad)">
+          <span class="material-symbols-outlined text-xl">call</span>
+        </a>
+        
+        <a class="hidden sm:inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-display font-semibold text-sm shadow-lg shadow-brand-red/25 hover:shadow-brand-red/40 hover:-translate-y-0.5 active:translate-y-0 transition-all" href="#contact">
+          <span>Consultation</span>
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+
+        <!-- MOBILE HAMBURGER BUTTON -->
+        <button class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors" id="btnMobileMenuToggle" type="button" aria-label="Toggle Navigation Menu">
+          <span class="material-symbols-outlined text-2xl" id="menuIcon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE DROPDOWN DRAWER -->
+    <div class="hidden lg:hidden border-t border-slate-200 bg-white/95 px-4 pt-3 pb-5 space-y-2 backdrop-blur-md shadow-xl" id="mobileMenu">
+      <a class="block px-3 py-2 rounded-lg text-sm font-semibold text-brand-red bg-brand-red/5" href="#animationViewport">322-Frame Timelapse</a>
+      <a class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" href="#overview">Overview &amp; Heritage</a>
+      <a class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" href="#estimator">Interactive Cost Estimator</a>
+      <a class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" href="#transformation">Before &amp; After Transformation</a>
+      <a class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" href="#portfolio">Signature Landmarks</a>
+      <a class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" href="#services">Core Services</a>
+      <a class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" href="#contact">Contact &amp; Site Visit</a>
+      <div class="pt-3 border-t border-slate-100 flex gap-2">
+        <a class="flex-1 py-2.5 rounded-xl bg-brand-red text-white text-center font-display font-bold text-xs uppercase flex items-center justify-center gap-1.5" href="tel:+918328168339">
+          <span class="material-symbols-outlined text-sm">call</span>
+          <span>Call Now</span>
+        </a>
+        <a class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-center font-display font-bold text-xs uppercase flex items-center justify-center gap-1.5" href="https://wa.me/918328168339">
+          <span class="material-symbols-outlined text-sm">chat</span>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       3. 322-FRAME CONTINUOUS SCROLL ANIMATION (MOBILE + TOUCH ENHANCED)
+       ====================================================================== -->
+  <section class="animation-viewport relative" id="animationViewport">
+    <canvas id="canvas"></canvas>
+
+    <!-- Top-Right Status Badge (Frame & Phase) -->
+    <div class="anim-status-badge" id="statusBadge">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="badgeFrame" class="font-bold">Frame 001 / 322</span>
+      </div>
+      <span id="badgePhase" class="text-[10px] text-amber-300 font-sans uppercase tracking-wider">Phase: Excavation</span>
+      <div class="anim-progress-line mt-1">
+        <div class="anim-progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Floating Interactive Control Dock on Animation -->
+    <div class="absolute bottom-4 inset-x-3 sm:inset-x-8 z-30 flex flex-col items-center gap-2 pointer-events-auto">
+      
+      <!-- Scrubber Slider -->
+      <div class="w-full max-w-xl bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-full border border-white/20 flex items-center gap-3 shadow-lg">
+        <!-- Play / Pause Toggle Button -->
+        <button class="w-8 h-8 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center shadow transition-transform active:scale-90 flex-shrink-0" id="btnPlayPause" type="button" title="Play / Pause Auto Build">
+          <span class="material-symbols-outlined text-lg" id="playIcon">play_arrow</span>
+        </button>
+        
+        <!-- Scrubber Range Input -->
+        <input class="scrubber-slider flex-1" id="frameScrubber" max="322" min="1" step="1" type="range" value="1"/>
+
+        <!-- Replay Button -->
+        <button class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all flex-shrink-0" id="btnResetAnim" type="button" title="Reset to Start">
+          <span class="material-symbols-outlined text-base">restart_alt</span>
+        </button>
+      </div>
+
+      <!-- Quick Jump Buttons (Milestones) -->
+      <div class="hidden sm:flex items-center gap-1.5 bg-black/50 backdrop-blur-md p-1.5 rounded-full border border-white/10 text-[11px] text-slate-300">
+        <button class="px-2.5 py-1 rounded-full hover:bg-white/20 hover:text-white transition-all btn-jump" data-target="1">1. Excavation</button>
+        <button class="px-2.5 py-1 rounded-full hover:bg-white/20 hover:text-white transition-all btn-jump" data-target="75">2. Concrete</button>
+        <button class="px-2.5 py-1 rounded-full hover:bg-white/20 hover:text-white transition-all btn-jump" data-target="150">3. Structure</button>
+        <button class="px-2.5 py-1 rounded-full hover:bg-white/20 hover:text-white transition-all btn-jump" data-target="225">4. Façade</button>
+        <button class="px-2.5 py-1 rounded-full hover:bg-white/20 hover:text-white transition-all btn-jump" data-target="257">5. Cinematic Pan</button>
+      </div>
+
+      <!-- Scroll / Swipe Prompt -->
+      <div class="anim-scroll-prompt" id="scrollPrompt">
+        <div class="anim-mouse-icon">
+          <div class="anim-mouse-wheel"></div>
+        </div>
+        <span id="promptText">Scroll or Swipe to build &bull; 322 frames</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       NEW ATTRACTION FEATURE: INTERACTIVE BEFORE & AFTER TRANSFORMATION SLIDER
+       ====================================================================== -->
+  <section class="py-16 bg-brand-charcoal text-white relative architectural-grid border-b border-white/10" id="transformation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-display font-bold">Interactive Comparison</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mt-1">
+          From Vacant Plot to Finished Palace
+        </h2>
+        <p class="text-slate-400 text-sm mt-2">
+          Drag the slider left and right to inspect the complete ground-to-luxury transformation of Ya Qutub Manzil.
+        </p>
+      </div>
+
+      <!-- Before / After Slider Box -->
+      <div class="max-w-4xl mx-auto ba-container border border-white/20" id="baContainer">
+        <!-- After Layer (Finished Palace) -->
+        <div class="ba-layer ba-after-layer" id="baAfterLayer">
+          <img src="Camera_panning_across_building_f_e4e084bb_1080p-ezgif-split/ezgif-frame-066.jpg" alt="Completed Ya Qutub Manzil Luxury Palace"/>
+          <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-gold text-brand-charcoal font-bold text-xs uppercase tracking-wider shadow">
+            Handover Delivered
+          </div>
+        </div>
+
+        <!-- Before Layer (Raw Empty Plot) -->
+        <div class="ba-layer ba-before-layer">
+          <img src="gemini_generated_video_a4b4465b-ezgif-split/ezgif-frame-001.jpg" alt="Raw Ground Plot Day 1"/>
+          <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/70 text-white font-bold text-xs uppercase tracking-wider shadow border border-white/20">
+            Day 1 Ground Zero
+          </div>
+        </div>
+
+        <!-- Draggable Handle Divider -->
+        <div class="ba-slider-line" id="baLine">
+          <div class="ba-slider-btn">
+            <span class="material-symbols-outlined text-lg">code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. HERO OVERVIEW & MANIFESTO
+       ====================================================================== -->
+  <section class="relative bg-brand-charcoal text-white pt-16 pb-24 overflow-hidden architectural-grid" id="overview">
+    <div class="absolute top-0 right-1/4 w-96 h-96 bg-brand-red/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-brand-gold/15 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Top Trust Header Pill -->
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-slate-200 mb-8 shadow-inner">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-semibold text-amber-300">15+ Years Excellence</span>
+        <span class="text-white/40">|</span>
+        <span>Aghapura • Banjara Hills • Jubilee Hills • Gachibowli</span>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Left Column: Hero Manifesto -->
+        <div class="lg:col-span-7 flex flex-col items-start">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="h-0.5 w-8 bg-brand-red"></span>
+            <span class="text-xs uppercase tracking-widest text-brand-gold-light font-display font-bold">Quality Construction. Lasting Trust.</span>
+          </div>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.15] text-white mb-6">
+            Building Dreams, <br/>
+            Creating <span class="gold-gradient-text">Landmarks</span> <br/>
+            in Hyderabad &amp; Beyond.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8 font-light">
+            Hamza Construction is dedicated to turning your dream projects into reality. We specialize in creating beautifully designed, durable, and high-quality buildings with a strong focus on craftsmanship, modern architecture, and client satisfaction.
+          </p>
+          <!-- Action Hub -->
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto mb-10">
+            <!-- CALL NOW (OPENS DIAL PAD) -->
+            <a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-display font-semibold text-sm shadow-xl shadow-brand-red/30 hover:shadow-brand-red/50 hover:scale-[1.02] active:scale-[0.99] transition-all" href="tel:+918328168339">
+              <span class="material-symbols-outlined text-lg">call</span>
+              <span>Call Now (+91 8328168339)</span>
+            </a>
+            <a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white font-display font-semibold text-sm transition-all" href="#estimator">
+              <span class="material-symbols-outlined text-lg">calculate</span>
+              <span>Cost Calculator</span>
+            </a>
+            <a class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-600 text-white font-display font-medium text-sm transition-all" href="https://wa.me/918328168339?text=Hello%20Hamza%20Construction,%20I%20would%20like%20to%20discuss%20a%20project%20in%20Hyderabad." rel="noopener noreferrer" target="_blank">
+              <span class="material-symbols-outlined text-lg">chat</span>
+              <span>WhatsApp Direct</span>
+            </a>
+          </div>
+          <!-- Micro Technical Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full pt-4 border-t border-white/10 text-xs text-slate-300">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-brand-gold-light text-lg">verified</span>
+              <div>
+                <p class="font-bold text-white">GHMC &amp; HMDA</p>
+                <p class="text-[11px] text-slate-400">Sanction Approved</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-brand-gold-light text-lg">shield_with_heart</span>
+              <div>
+                <p class="font-bold text-white">Tata Fe550D</p>
+                <p class="text-[11px] text-slate-400">Seismic Steel Norms</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-brand-gold-light text-lg">workspace_premium</span>
+              <div>
+                <p class="font-bold text-white">100% Handover</p>
+                <p class="text-[11px] text-slate-400">On-Time Escrow Track</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-brand-gold-light text-lg">pin_drop</span>
+              <div>
+                <p class="font-bold text-white">Hyderabad Central</p>
+                <p class="text-[11px] text-slate-400">Aghapura / Nampally</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right Column: Visual Luxury Montage -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-slate-900 group">
+              <div class="relative h-[360px] sm:h-[420px] overflow-hidden">
+                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC2PQ27hBCsEGnO-NQwlJFk42qaLD4MP3CiVvcPjmTTe-p6JWodW9F9UGPEeOlShrReBFUYB-RkpXNXZBC6eib5A2wuibr_eWgVWJ4aTdogJs2myShD4OT0lpT81rJ9HTH5A9XEoE17pPKRs9rmz4nObG7_1MgNSYOWMBoPCexE3eAoHiVo9iwoMBmisi11Vqyi0g8yNvjxZALZixYuxEzmFB2AerMH-3qQITOBdDte');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-brand-charcoal/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20">
+                  <img alt="Hamza Construction" class="w-7 h-7 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy8Jlv1SoHo49Oh9Gs66v-4beBrZOZy-JcewKLbAG89xtncTmhPxBNu11T2EX-O0PNXCHUbgqwLJBjcqQtfHCkSxEGzB2Xd-V8X-MU7xYJsUUuLpg-_Ggzla0dWzOKMieSSI8KQL1CdVIvIpqiv6uvO2nXSfZaAgE-v8zvaiz8BhJDp9oRXIEQvgNlfyz7MeAafyuBhzmS9Dh6KipGw3gW4-ctVWNejgXzA5XLbjMlrNTcjTW_5tBHOQ"/>
+                  <span class="text-xs font-display font-semibold text-white">Signature Landmark</span>
+                </div>
+                <div class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-brand-gold/90 text-brand-charcoal font-bold text-xs">
+                  ★ Grade-A Masterpiece
+                </div>
+                <div class="absolute bottom-0 inset-x-0 p-6 flex flex-col">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-red text-white">Residential Landmark</span>
+                    <span class="text-xs text-amber-300 font-medium">Jubilee Hills, Hyderabad</span>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white">The Royal Cascades Luxury Villa</h3>
+                  <p class="text-xs text-slate-300 mt-1">9,400 sq.ft Italian Marble &amp; Cast-In-Situ RCC Cantilever Design</p>
+                </div>
+              </div>
+            </div>
+            <!-- Floating Stat Badges -->
+            <div class="absolute -bottom-6 -left-4 sm:-left-8 dark-glass-card p-4 rounded-xl shadow-2xl flex items-center gap-3.5 border border-white/20 max-w-[220px]">
+              <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-brand-red to-amber-600 flex items-center justify-center text-white shadow-md flex-shrink-0">
+                <span class="material-symbols-outlined text-2xl">apartment</span>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl text-white leading-none">120+</p>
+                <p class="text-[11px] text-slate-300 font-medium mt-1">Structures Completed Across Hyderabad</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. STATS & ENGINEERING DISCIPLINE BAR
+       ====================================================================== -->
+  <section class="relative -mt-8 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+      <div class="flex flex-col items-center text-center px-4">
+        <span class="font-display font-extrabold text-3xl sm:text-5xl text-brand-red">15+</span>
+        <span class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-slate-900 mt-2">Years Civil Legacy</span>
+        <p class="text-xs text-slate-500 mt-1">Field craftsmanship in Telangana</p>
+      </div>
+      <div class="flex flex-col items-center text-center px-4 pt-4 sm:pt-0">
+        <span class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900">120+</span>
+        <span class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-slate-900 mt-2">Turnkey Landmarks</span>
+        <p class="text-xs text-slate-500 mt-1">Villas, commercial &amp; institutions</p>
+      </div>
+      <div class="flex flex-col items-center text-center px-4 pt-4 sm:pt-0">
+        <span class="font-display font-extrabold text-3xl sm:text-5xl text-brand-gold">100%</span>
+        <span class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-slate-900 mt-2">On-Time Handover</span>
+        <p class="text-xs text-slate-500 mt-1">Milestone-linked escrow schedule</p>
+      </div>
+      <div class="flex flex-col items-center text-center px-4 pt-4 sm:pt-0">
+        <span class="font-display font-extrabold text-3xl sm:text-5xl text-brand-red">Grade A</span>
+        <span class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-slate-900 mt-2">UltraTech &amp; TATA</span>
+        <p class="text-xs text-slate-500 mt-1">Tested M25/M30 &amp; Fe550D steel</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. INTERACTIVE REAL-TIME CONSTRUCTION COST ESTIMATOR
+       ====================================================================== -->
+  <section class="py-20 lg:py-28 bg-gradient-to-b from-brand-surface via-white to-slate-50 relative architectural-grid-light" id="estimator">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-red/10 border border-brand-red/20 text-brand-red text-xs font-bold uppercase tracking-wider mb-3">
+          <span class="material-symbols-outlined text-sm">calculate</span>
+          Instant Estimation Engine
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 tracking-tight">
+          Calculate Your Project Budget &amp; Delivery Timeline
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Transparent civil estimates built with current Hyderabad market rates for cement, steel, foundation engineering, and luxury turnkey finishing.
+        </p>
+      </div>
+      <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Inputs Column -->
+          <div class="lg:col-span-7 p-6 sm:p-10 space-y-8">
+            <div>
+              <label class="block font-display font-bold text-sm text-slate-900 uppercase tracking-wider mb-3">
+                1. Select Construction Type
+              </label>
+              <div class="grid grid-cols-3 gap-2 sm:gap-3" id="project-type-selector">
+                <button class="project-type-btn active p-3 rounded-xl border-2 border-brand-red bg-brand-red/5 text-slate-900 text-left transition-all flex flex-col justify-between" data-rate="2450" type="button">
+                  <span class="material-symbols-outlined text-brand-red text-2xl mb-1 sm:mb-2">villa</span>
+                  <div>
+                    <span class="font-display font-bold text-xs sm:text-sm block">Luxury Villa</span>
+                    <span class="text-[10px] sm:text-[11px] text-slate-500">G+1, G+2 Private</span>
+                  </div>
+                </button>
+                <button class="project-type-btn p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-900 text-left transition-all flex flex-col justify-between" data-rate="2100" type="button">
+                  <span class="material-symbols-outlined text-slate-600 text-2xl mb-1 sm:mb-2">corporate_fare</span>
+                  <div>
+                    <span class="font-display font-bold text-xs sm:text-sm block">Commercial</span>
+                    <span class="text-[10px] sm:text-[11px] text-slate-500">Retail / Office</span>
+                  </div>
+                </button>
+                <button class="project-type-btn p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-900 text-left transition-all flex flex-col justify-between" data-rate="1850" type="button">
+                  <span class="material-symbols-outlined text-slate-600 text-2xl mb-1 sm:mb-2">construction</span>
+                  <div>
+                    <span class="font-display font-bold text-xs sm:text-sm block">Retrofit</span>
+                    <span class="text-[10px] sm:text-[11px] text-slate-500">Floor Additions</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+            <!-- Built-Up Area Slider -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="font-display font-bold text-sm text-slate-900 uppercase tracking-wider" for="area-slider">
+                  2. Built-Up Area (Sq. Ft.)
+                </label>
+                <div class="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200 text-brand-red font-display font-bold text-base">
+                  <span id="area-val-display">4,500</span> sq.ft
+                </div>
+              </div>
+              <input class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-red" id="area-slider" max="25000" min="1500" step="250" type="range" value="4500"/>
+              <div class="flex justify-between text-xs text-slate-400 font-medium mt-2">
+                <span>1,500</span>
+                <span>8,000</span>
+                <span>15,000</span>
+                <span>25,000+</span>
+              </div>
+            </div>
+            <!-- Finishing Quality Tier -->
+            <div>
+              <label class="block font-display font-bold text-sm text-slate-900 uppercase tracking-wider mb-3">
+                3. Finishing &amp; Material Package
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="tier-selector">
+                <button class="tier-btn p-3 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-left transition-all" data-tier-mult="1.0" type="button">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display font-bold text-xs text-slate-900">Standard Plus</span>
+                    <span class="material-symbols-outlined text-sm text-slate-400">check_circle</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-1">Ultratech RCC, Vitrified tiles, Jaquar</p>
+                </button>
+                <button class="tier-btn active p-3 rounded-xl border-2 border-brand-gold bg-amber-500/10 text-left transition-all" data-tier-mult="1.25" type="button">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display font-bold text-xs text-amber-900">Premium Deluxe</span>
+                    <span class="material-symbols-outlined text-sm text-brand-gold">stars</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 mt-1">Italian marble, Kohler, Teakwood</p>
+                </button>
+                <button class="tier-btn p-3 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-left transition-all" data-tier-mult="1.55" type="button">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display font-bold text-xs text-slate-900">Royal Turnkey</span>
+                    <span class="material-symbols-outlined text-sm text-slate-400">diamond</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-1">Smart home, VRV AC, custom facade</p>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Projection Panel -->
+          <div class="lg:col-span-5 bg-brand-charcoal text-white p-6 sm:p-10 flex flex-col justify-between relative architectural-grid">
+            <div class="space-y-6">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <span class="text-xs uppercase tracking-wider text-amber-300 font-display font-bold">Estimated Investment</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-slate-300">Hyderabad Rates</span>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Turnkey Civil &amp; Structural Budget</p>
+                <div class="flex items-baseline gap-2">
+                  <span class="font-display font-black text-3xl sm:text-4xl text-amber-400" id="estimated-cost-text">₹ 1.38 Cr</span>
+                  <span class="text-xs text-slate-400">approx.</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1.5" id="cost-per-sqft-text">Estimated rate: ₹2,756 per sq.ft</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4 py-4 border-y border-white/10">
+                <div>
+                  <span class="text-xs text-slate-400 block mb-1">Handover Timeline</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-brand-gold-light text-lg">calendar_month</span>
+                    <span class="font-display font-bold text-lg text-white" id="estimated-months-text">10 – 12 Mos</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-xs text-slate-400 block mb-1">Payment Escrow</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-emerald-400 text-lg">fact_check</span>
+                    <span class="font-display font-bold text-lg text-white">6 Milestones</span>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-2 text-xs text-slate-300">
+                <p class="font-semibold text-white">Included in this Projection:</p>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>Architectural 2D &amp; 3D Structural Blueprint</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>Tata Tiscon Fe550D &amp; UltraTech Grade Concrete</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-8 flex flex-col gap-2">
+              <a class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-display font-bold text-sm shadow-xl shadow-brand-red/40 hover:shadow-brand-red/60 hover:-translate-y-0.5 transition-all" href="tel:+918328168339">
+                <span class="material-symbols-outlined text-base">call</span>
+                <span>Call to Discuss This Estimate</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. ABOUT & HERITAGE
+       ====================================================================== -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
+            <div class="h-[420px] bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIAglEJgDhlOg_Le4zLsFDTVBVmlyhvkn0kBRtUaymbqF8iHKTxj97Dk8NITFHpmvAkcxUrV6m6D_jOUDDQzifD2thK96bZz12F9emiT_e7sH7_SDUC3FWWah11QmTPWdzUHowcgFYE2fK79KO5Ui4bvsweYE1em3xBvejz4rL0Z5ydVO_8Q_B_9RRAA8SD0G2ufiiSBq9qpAdHjglJt7gjXEaVhbA-TzVucEKr3iA');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/95 backdrop-blur-md shadow-xl border border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-brand-red text-white flex items-center justify-center">
+                  <span class="material-symbols-outlined text-xl">precision_manufacturing</span>
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900">Hyderabad Field Engineering</h4>
+                  <p class="text-xs text-slate-500">Live Ultrasonic Rebar &amp; Concrete Slump Testing</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-emerald-600 text-2xl">verified</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-brand-gold text-xs font-bold uppercase tracking-wider mb-4">
+            <span class="material-symbols-outlined text-sm">history_edu</span>
+            Our Construction Heritage
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 tracking-tight leading-tight mb-4">
+            Quality Construction. <br/><span class="crimson-gradient-text">Lasting Trust.</span>
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed mb-6 font-light">
+            From luxury residential villas to multi-story commercial construction, we deliver excellence at every stage. Our commitment is to build structures that combine beauty, strength, and long-lasting value across the skyline of Hyderabad and Telangana.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-brand-red/40 hover:bg-white transition-all">
+              <div class="w-9 h-9 rounded-lg bg-brand-red/10 text-brand-red flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">square_foot</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-slate-900 mb-1">Architectural Precision</h3>
+              <p class="text-xs text-slate-500 leading-normal">Laser alignment, zero tolerance calculations, and Vastu-compliant layouts.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-brand-gold/40 hover:bg-white transition-all">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-brand-gold flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">receipt_long</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-slate-900 mb-1">Transparent Costing</h3>
+              <p class="text-xs text-slate-500 leading-normal">Zero hidden charges. Itemized Bill of Quantities (BOQ) with verifiable bills.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-brand-red/40 hover:bg-white transition-all">
+              <div class="w-9 h-9 rounded-lg bg-brand-red/10 text-brand-red flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-xl">shield</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-slate-900 mb-1">Durable Engineering</h3>
+              <p class="text-xs text-slate-500 leading-normal">Seismic foundation design, 7-layer waterproofing, and certified Grade A cement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       8. 4-STAGE EXECUTION ROADMAP
+       ====================================================================== -->
+  <section class="py-20 bg-slate-900 text-white relative architectural-grid" id="process">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-display font-bold">Standard Operating Procedure</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mt-2">
+          The 4-Stage Landmark Execution Roadmap
+        </h2>
+        <p class="text-slate-400 text-sm mt-3">
+          Our milestone-based structural journey eliminates delays, guarantees material transparency, and keeps you informed with real-time photo logs.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative group hover:border-brand-red transition-all">
+          <div class="w-12 h-12 rounded-xl bg-brand-red/20 text-brand-red-light border border-brand-red/40 flex items-center justify-center font-display font-extrabold text-lg mb-4">
+            01
+          </div>
+          <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Preparation &amp; Approval</span>
+          <h3 class="font-display font-bold text-lg text-white mt-1 mb-2">Feasibility &amp; Blueprint</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Soil test (SBC), GHMC municipal sanction drawings, Vastu harmony planning, and photorealistic 3D architectural elevations.
+          </p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative group hover:border-amber-500 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center font-display font-extrabold text-lg mb-4">
+            02
+          </div>
+          <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Substructure &amp; Framing</span>
+          <h3 class="font-display font-bold text-lg text-white mt-1 mb-2">Deep Seismic Foundation</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Excavation, anti-termite soil barriers, footings, grade beams, and heavy cast-in-situ reinforced concrete column framing.
+          </p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative group hover:border-brand-red transition-all">
+          <div class="w-12 h-12 rounded-xl bg-brand-red/20 text-brand-red-light border border-brand-red/40 flex items-center justify-center font-display font-extrabold text-lg mb-4">
+            03
+          </div>
+          <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Services &amp; Craft</span>
+          <h3 class="font-display font-bold text-lg text-white mt-1 mb-2">Advanced MEP &amp; Finishing</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Concealed plumbing, fireproof conduits, acoustic double glazing, Italian marble / vitrified flooring, and teak joinery.
+          </p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative group hover:border-emerald-500 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center font-display font-extrabold text-lg mb-4">
+            04
+          </div>
+          <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Delivery &amp; Protection</span>
+          <h3 class="font-display font-bold text-lg text-white mt-1 mb-2">Quality Audit &amp; Handover</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Comprehensive 120-point quality check, structural stability certificate, deep cleaning, and 10-year warranty docket.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       9. INTERACTIVE SIGNATURE LANDMARK PORTFOLIO
+       ====================================================================== -->
+  <section class="py-20 lg:py-28 bg-white" id="portfolio">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-brand-red font-display font-bold block mb-2">Proven Executions</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 tracking-tight">
+            Signature Landmark Portfolio
+          </h2>
+        </div>
+        <!-- Filter Tabs -->
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 overflow-x-auto">
+          <button class="portfolio-filter-btn px-4 py-1.5 rounded-lg bg-white shadow text-xs font-bold text-slate-900 active" data-filter="all" type="button">All Hyderabad</button>
+          <button class="portfolio-filter-btn px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900" data-filter="villas" type="button">Villas</button>
+          <button class="portfolio-filter-btn px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900" data-filter="commercial" type="button">Commercial</button>
+          <button class="portfolio-filter-btn px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900" data-filter="ongoing" type="button">Ongoing</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolioGrid">
+        <!-- Landmark 1 -->
+        <div class="portfolio-card group relative rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-lg hover:shadow-2xl transition-all flex flex-col" data-category="villas">
+          <div class="relative h-64 overflow-hidden">
+            <div class="bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDUEnGEGMprx9kr-f8p_WbEhkDsmOdD9BTsNtpr9y8Dx9ifW2Zkktqh4KmCAYfQrKkz3na209fTTn3XOUZk9AqYBP1O4fqjZxycMLtiMLgtDWfUNB2VFzJ9mv1cvy4kRkiNGiMkviaS95dHnJvNHJwovqN8JM29E5o0T1zWXKv1srxxXsiTQF6RTRLRXTvWAvrqU9GipBwp_2_V7d68z9F03uRwYOufrThWotd5l54k');"></div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="px-2.5 py-1 rounded bg-brand-charcoal text-white font-display font-bold text-xs">Completed</span>
+              <span class="px-2.5 py-1 rounded bg-white/90 backdrop-blur-md text-slate-900 font-display font-semibold text-xs">Banjara Hills</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-red">G+5 Luxury Residential</span>
+              <h3 class="font-display font-bold text-xl text-slate-900 mt-1">Al-Hamra Skyline Residency</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Turnkey civil structural framework, thermal facade cladding, acoustic glazing, and seismic foundation.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Footprint</span>
+                <span class="font-display font-bold text-xs text-slate-900">28,500 sq.ft</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Timeline</span>
+                <span class="font-display font-bold text-xs text-slate-900">14 Months Handover</span>
+              </div>
+              <span class="material-symbols-outlined text-brand-red">verified</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 2 -->
+        <div class="portfolio-card group relative rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-lg hover:shadow-2xl transition-all flex flex-col" data-category="commercial ongoing">
+          <div class="relative h-64 overflow-hidden">
+            <div class="bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-KkVDvQQZjjTWJTKFboLCiit4_zG33PPXnFqXrY4N9Hf0nGrglF5vFq9SyUN6pdpCp9JU8VXtpiLTU2sJM38u5_f4UDSBzB9WpTGciDkE3YE4_WlO6FJaDLGBrGMA9SrhuAvzUL6eICYBd3YYYjGv8Np6WVO61VUE34Ah0z_mk_cVRFH4tcmbF33nRXsFCc7RogO5qdsA9J8RiFUL7BnM5KQvckW5RBIfxXJVedoz');"></div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="px-2.5 py-1 rounded bg-brand-gold text-brand-charcoal font-display font-bold text-xs">Under Construction</span>
+              <span class="px-2.5 py-1 rounded bg-white/90 backdrop-blur-md text-slate-900 font-display font-semibold text-xs">Gachibowli</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-gold">Corporate Commercial Hub</span>
+              <h3 class="font-display font-bold text-xl text-slate-900 mt-1">Apex Commercial Square</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Multi-level retail podium with upper-deck corporate offices and double-height structural reception lobby.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Footprint</span>
+                <span class="font-display font-bold text-xs text-slate-900">45,000 sq.ft</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Status</span>
+                <span class="font-display font-bold text-xs text-amber-700">Floor 7 RCC Casting</span>
+              </div>
+              <span class="material-symbols-outlined text-brand-gold">trending_up</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 3 -->
+        <div class="portfolio-card group relative rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-lg hover:shadow-2xl transition-all flex flex-col" data-category="villas">
+          <div class="relative h-64 overflow-hidden">
+            <div class="bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYUhu8tWHCfgPOnvfn5zW4UKZAcr9-ckzssS5ev-2uGfI6MjIyntvqVY-Bp_xHp4mRQJcIBjrrifnuIgo6lDsZnfYraXaF1tuc2SM5ZEp0ZZGYMLlPAOQiCIarPIoMtIjTFl8Y_I9dlpH-LP-1PiXfby8j1Rn4sBf8AOjL_5p68M94W6MU57QI2D0akSDReRg8BZi7Mi1_MK07XHFPtVEiAhAdKwF4SN7RvvfO-fFA');"></div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="px-2.5 py-1 rounded bg-brand-charcoal text-white font-display font-bold text-xs">Completed</span>
+              <span class="px-2.5 py-1 rounded bg-white/90 backdrop-blur-md text-slate-900 font-display font-semibold text-xs">Jubilee Hills</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Custom Private Villa</span>
+              <h3 class="font-display font-bold text-xl text-slate-900 mt-1">The Oasis Villa Estate</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Precision-crafted estate incorporating seismic deep piling, specialized waterproofing, and infinity edge pool basin.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Footprint</span>
+                <span class="font-display font-bold text-xs text-slate-900">12,200 sq.ft</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Handover</span>
+                <span class="font-display font-bold text-xs text-slate-900">100% Certified</span>
+              </div>
+              <span class="material-symbols-outlined text-brand-red">verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       10. QUALITY COMPARISON BOARD
+       ====================================================================== -->
+  <section class="py-20 bg-slate-900 text-white architectural-grid" id="quality-specs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-display font-bold">Uncompromising Integrity</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mt-2">
+          The Hamza Quality Promise vs. Standard Local Contractors
+        </h2>
+        <p class="text-slate-400 text-sm mt-3">
+          We strictly employ factory-tested materials, direct primary procurement, and verifiable laboratory slump/cube test reports on every slab casting.
+        </p>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-md">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 bg-white/5 text-xs font-display uppercase tracking-wider">
+                <th class="py-4 px-6 text-slate-300">Engineering Parameter</th>
+                <th class="py-4 px-6 text-slate-400">Typical Local Contractor</th>
+                <th class="py-4 px-6 text-amber-300 bg-brand-red/20 font-bold border-x border-brand-red/30">
+                  <div class="flex items-center gap-2">
+                    <img alt="Hamza Construction" class="w-5 h-5 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy8Jlv1SoHo49Oh9Gs66v-4beBrZOZy-JcewKLbAG89xtncTmhPxBNu11T2EX-O0PNXCHUbgqwLJBjcqQtfHCkSxEGzB2Xd-V8X-MU7xYJsUUuLpg-_Ggzla0dWzOKMieSSI8KQL1CdVIvIpqiv6uvO2nXSfZaAgE-v8zvaiz8BhJDp9oRXIEQvgNlfyz7MeAafyuBhzmS9Dh6KipGw3gW4-ctVWNejgXzA5XLbjMlrNTcjTW_5tBHOQ"/>
+                    <span>Hamza Construction Benchmark</span>
+                  </div>
+                </th>
+                <th class="py-4 px-6 text-slate-300">Client Benefit</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-xs">
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-6 font-semibold text-white">Structural Reinforcement Steel</td>
+                <td class="py-4 px-6 text-slate-400">Local unbranded Fe415 / re-rolled steel</td>
+                <td class="py-4 px-6 text-white font-medium bg-brand-red/10 border-x border-brand-red/30">
+                  <span class="text-emerald-400 font-bold">Tata Tiscon / Jindal Panther Fe550D</span> primary steel
+                </td>
+                <td class="py-4 px-6 text-slate-300">High ductile resilience during seismic tremors</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-6 font-semibold text-white">Ready-Mix Concrete Grade</td>
+                <td class="py-4 px-6 text-slate-400">Site mixed manually or M15/M20 without cube tests</td>
+                <td class="py-4 px-6 text-white font-medium bg-brand-red/10 border-x border-brand-red/30">
+                  <span class="text-emerald-400 font-bold">UltraTech / ACC Grade M25/M30</span> computerized batching
+                </td>
+                <td class="py-4 px-6 text-slate-300">Zero honeycombing, maximum compressive strength</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-6 font-semibold text-white">Structural Warranty</td>
+                <td class="py-4 px-6 text-slate-400">Disappears after final payment; zero warranty</td>
+                <td class="py-4 px-6 text-white font-medium bg-brand-red/10 border-x border-brand-red/30">
+                  <span class="text-emerald-400 font-bold">10-Year Signed Structural Guarantee</span>
+                </td>
+                <td class="py-4 px-6 text-slate-300">Multi-generational peace of mind for your family</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       11. FAQ ACCORDION
+       ====================================================================== -->
+  <section class="py-20 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-widest text-brand-red font-display font-bold">Clarity &amp; Guidance</span>
+        <h2 class="font-display font-extrabold text-3xl text-slate-950 tracking-tight mt-2">
+          Frequently Asked Questions
+        </h2>
+      </div>
+      <div class="space-y-4" id="faq-accordion">
+        <details class="group bg-white rounded-xl border border-slate-200 p-5 shadow-sm transition-all open:border-brand-red">
+          <summary class="flex justify-between items-center font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer list-none">
+            <span>Do you handle GHMC &amp; HMDA municipal plan approvals?</span>
+            <span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed font-light">
+            Yes, entirely. We provide turnkey architectural master plans, structural stability certificates, and navigate TS-bPASS, GHMC, and HMDA sanction portals directly so you experience zero bureaucratic friction.
+          </p>
+        </details>
+        <details class="group bg-white rounded-xl border border-slate-200 p-5 shadow-sm transition-all open:border-brand-red">
+          <summary class="flex justify-between items-center font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer list-none">
+            <span>How does your milestone-based payment schedule operate?</span>
+            <span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed font-light">
+            We operate on a strict 6-stage physical milestone system: 1) Booking &amp; soil test, 2) Foundation/Plinth, 3) RCC Slab casting, 4) Brickwork &amp; MEP, 5) Plastering &amp; flooring, and 6) Final handover. You never pay for unverified work.
+          </p>
+        </details>
+        <details class="group bg-white rounded-xl border border-slate-200 p-5 shadow-sm transition-all open:border-brand-red">
+          <summary class="flex justify-between items-center font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer list-none">
+            <span>What structural warranties are provided upon handover?</span>
+            <span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed font-light">
+            All Hamza Construction turnkey buildings come with a 10-Year Signed Structural Stability Warranty covering RCC framing and footings, plus a 5-Year Comprehensive Waterproofing Warranty.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       12. CONTACT & CONSULTATION BOOKING HUB (WITH DIRECT DIALER)
+       ====================================================================== -->
+  <section class="py-20 lg:py-28 bg-white relative" id="contact">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <span class="text-xs uppercase tracking-widest text-brand-red font-display font-bold block mb-2">Direct Engagement</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 tracking-tight">
+          Schedule an Engineer Site Visit or Consultation
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Quality Construction. Lasting Trust. Visit our headquarters or call our principal engineer directly.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900 via-brand-charcoal to-slate-950 text-white shadow-xl border border-white/10 relative overflow-hidden architectural-grid">
+            <div class="relative z-10 flex flex-col gap-5">
+              <div class="flex items-center gap-4 pb-5 border-b border-white/10">
+                <div class="w-16 h-16 rounded-xl bg-white p-1.5 shadow-lg flex items-center justify-center flex-shrink-0">
+                  <img alt="Hamza Construction Official Emblem" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy8Jlv1SoHo49Oh9Gs66v-4beBrZOZy-JcewKLbAG89xtncTmhPxBNu11T2EX-O0PNXCHUbgqwLJBjcqQtfHCkSxEGzB2Xd-V8X-MU7xYJsUUuLpg-_Ggzla0dWzOKMieSSI8KQL1CdVIvIpqiv6uvO2nXSfZaAgE-v8zvaiz8BhJDp9oRXIEQvgNlfyz7MeAafyuBhzmS9Dh6KipGw3gW4-ctVWNejgXzA5XLbjMlrNTcjTW_5tBHOQ"/>
+                </div>
+                <div>
+                  <h3 class="font-display font-extrabold text-xl text-white tracking-tight">HAMZA CONSTRUCTION</h3>
+                  <p class="text-xs text-amber-400 font-semibold tracking-wider uppercase mt-0.5">Building Dreams, Creating Landmarks</p>
+                </div>
+              </div>
+
+              <!-- Direct Hotline Box with Call Now (Opens Phone Dial Pad) -->
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <span class="text-[11px] text-slate-400 uppercase tracking-wider block mb-1">Direct Engineering Hotline</span>
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <!-- Dial Pad link -->
+                  <a class="font-display font-bold text-xl text-white hover:text-amber-400 transition-colors" href="tel:+918328168339">
+                    +91 8328168339
+                  </a>
+                  <div class="flex items-center gap-2">
+                    <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-all" id="copy-phone-btn" title="Copy Number" type="button">
+                      <span class="material-symbols-outlined text-sm">content_copy</span>
+                      <span id="copy-phone-text">Copy</span>
+                    </button>
+                    <!-- Call Now with direct tel: trigger -->
+                    <a class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-red hover:bg-brand-red-light text-white text-xs font-semibold shadow transition-all" href="tel:+918328168339">
+                      <span class="material-symbols-outlined text-sm">call</span>
+                      <span>Call Now</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- WhatsApp Action Button -->
+              <a class="flex items-center justify-center gap-2.5 h-12 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-semibold text-sm shadow-md transition-all" href="https://wa.me/918328168339?text=Hello%20Hamza%20Construction,%20I%20would%20like%20to%20request%20a%20free%20quote%20and%20discuss%20my%20project." rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-lg">chat</span>
+                <span>Chat via WhatsApp (+91 8328168339)</span>
+              </a>
+
+              <!-- Office Address -->
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10 text-xs">
+                <span class="text-slate-400 uppercase tracking-wider font-semibold block mb-1">Registered Corporate Office</span>
+                <address class="not-italic font-sans text-slate-200 leading-relaxed text-sm">
+                  11-1-1204/1/96, Aghapura, Nampally,<br/>
+                  Hyderabad, Telangana 500001, India
+                </address>
+                <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
+                  <span class="text-slate-400">Aghapura / Mallapally Hub</span>
+                  <a class="inline-flex items-center gap-1 font-bold text-amber-400 hover:text-white transition-colors" href="https://maps.app.goo.gl/P9owMHHgVoBH4ya58" rel="noopener noreferrer" target="_blank">
+                    <span>Google Maps</span>
+                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consultation Form -->
+        <div class="lg:col-span-7">
+          <div class="p-6 sm:p-10 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-lg">
+            <h3 class="font-display font-extrabold text-2xl text-slate-950 mb-2">
+              Request a Site Visit &amp; Free Estimate
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mb-8 font-light">
+              Fill in your requirements. Our principal civil engineer will analyze your parameters and respond within 24 hours.
+            </p>
+            <form class="grid grid-cols-1 sm:grid-cols-2 gap-5" id="construction-inquiry-form">
+              <div class="flex flex-col gap-1.5 sm:col-span-1">
+                <label class="font-display font-bold text-xs uppercase tracking-wider text-slate-700" for="client-name">
+                  Full Name *
+                </label>
+                <input class="h-12 px-4 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-brand-red transition-all shadow-sm" id="client-name" placeholder="e.g. Farhan Ahmed" required="" type="text"/>
+              </div>
+              <div class="flex flex-col gap-1.5 sm:col-span-1">
+                <label class="font-display font-bold text-xs uppercase tracking-wider text-slate-700" for="client-phone">
+                  Phone Number *
+                </label>
+                <input class="h-12 px-4 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-brand-red transition-all shadow-sm" id="client-phone" placeholder="+91 98765 43210" required="" type="tel"/>
+              </div>
+              <div class="flex flex-col gap-1.5 sm:col-span-1">
+                <label class="font-display font-bold text-xs uppercase tracking-wider text-slate-700" for="project-type">
+                  Project Type *
+                </label>
+                <select class="h-12 px-4 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-brand-red transition-all shadow-sm" id="project-type">
+                  <option value="residential-villa">Residential Villa / Independent Home</option>
+                  <option value="commercial-complex">Commercial Complex / Retail Hub</option>
+                  <option value="multi-story-apartment">Multi-Story Residential Apartment</option>
+                  <option value="structural-renovation">Renovation &amp; Structural Strengthening</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5 sm:col-span-1">
+                <label class="font-display font-bold text-xs uppercase tracking-wider text-slate-700" for="site-location">
+                  Site Location *
+                </label>
+                <input class="h-12 px-4 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-brand-red transition-all shadow-sm" id="site-location" placeholder="e.g. Banjara Hills, Aghapura" required="" type="text"/>
+              </div>
+              <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <label class="font-display font-bold text-xs uppercase tracking-wider text-slate-700" for="project-message">
+                  Project Description
+                </label>
+                <textarea class="p-4 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-brand-red transition-all shadow-sm resize-none" id="project-message" placeholder="Mention plot dimensions (sq.yards), expected floors, target start date..." rows="3"></textarea>
+              </div>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <button class="w-full sm:w-auto h-12 px-8 rounded-xl bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-display font-bold text-sm shadow-xl shadow-brand-red/30 hover:shadow-brand-red/50 hover:-translate-y-0.5 transition-all" type="submit">
+                  Submit Consultation Request
+                </button>
+              </div>
+            </form>
+            <div class="hidden mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm" id="form-success-banner">
+              <div class="flex items-center gap-2 font-bold font-display">
+                <span class="material-symbols-outlined text-emerald-600">task_alt</span>
+                <span>Inquiry Registered Successfully!</span>
+              </div>
+              <p class="text-xs text-emerald-700 mt-1">
+                Thank you. Our site engineering team will reach out to you within 24 hours.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       13. LUXURIOUS FOOTER
+       ====================================================================== -->
+  <footer class="bg-brand-charcoal text-white pt-16 pb-12 border-t border-white/10 architectural-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-white p-1 shadow-md border border-white/20 flex items-center justify-center flex-shrink-0">
+              <img alt="Hamza Construction Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy8Jlv1SoHo49Oh9Gs66v-4beBrZOZy-JcewKLbAG89xtncTmhPxBNu11T2EX-O0PNXCHUbgqwLJBjcqQtfHCkSxEGzB2Xd-V8X-MU7xYJsUUuLpg-_Ggzla0dWzOKMieSSI8KQL1CdVIvIpqiv6uvO2nXSfZaAgE-v8zvaiz8BhJDp9oRXIEQvgNlfyz7MeAafyuBhzmS9Dh6KipGw3gW4-ctVWNejgXzA5XLbjMlrNTcjTW_5tBHOQ"/>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-display font-extrabold text-xl tracking-tight text-white">HAMZA</span>
+                <span class="font-display font-semibold text-xs tracking-widest text-brand-gold uppercase">CONSTRUCTION</span>
+              </div>
+              <span class="text-[10px] uppercase font-sans text-slate-400 tracking-wider">Building Dreams, Creating Landmarks</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed font-light mt-1">
+            Premier civil infrastructure, commercial landmark towers, and bespoke residential developments tailored with rigorous precision across Hyderabad.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <span class="font-display font-bold text-xs uppercase tracking-wider text-amber-400">Corporate Office</span>
+          <address class="not-italic text-xs text-slate-300 flex flex-col gap-1 leading-relaxed font-light">
+            <span class="font-semibold text-white">11-1-1204/1/96, Aghapura, Nampally</span>
+            <span>Hyderabad, Telangana 500001, India</span>
+            <span class="text-amber-300 pt-1">Mon – Sat: 09:00 AM – 07:30 PM</span>
+          </address>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <span class="font-display font-bold text-xs uppercase tracking-wider text-amber-400">Direct Connect</span>
+          <div class="flex flex-col gap-2 text-xs">
+            <a class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors" href="tel:+918328168339">
+              <span class="material-symbols-outlined text-brand-gold text-base">call</span>
+              <span>+91 8328168339 (Tap to Call)</span>
+            </a>
+            <a class="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors" href="https://wa.me/918328168339" rel="noopener noreferrer" target="_blank">
+              <span class="material-symbols-outlined text-base">chat</span>
+              <span>WhatsApp Direct</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 text-center text-xs text-slate-400 font-light">
+        <p>© 2026 Hamza Construction. All rights reserved. Registered Civil Engineering Firm, Hyderabad.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       14. PERSISTENT MOBILE BOTTOM ACTION BAR (VISIBLE ON PHONES ONLY)
+       ====================================================================== -->
+  <aside class="fixed bottom-0 inset-x-0 z-50 bg-brand-charcoal/95 border-t border-white/15 backdrop-blur-xl px-4 py-2.5 flex items-center justify-between gap-3 shadow-[0_-5px_20px_rgba(0,0,0,0.5)] md:hidden">
+    <!-- CALL NOW (OPENS PHONE DIAL PAD DIRECTLY) -->
+    <a class="flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-gradient-to-r from-brand-red to-brand-red-dark text-white font-display font-bold text-xs uppercase shadow-md shadow-brand-red/30 active:scale-95 transition-transform" href="tel:+918328168339" title="Opens Mobile Dial Pad">
+      <span class="material-symbols-outlined text-lg">call</span>
+      <span>Call Now</span>
+    </a>
+
+    <!-- WHATSAPP DIRECT -->
+    <a class="flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-emerald-600 text-white font-display font-bold text-xs uppercase shadow-md shadow-emerald-600/30 active:scale-95 transition-transform" href="https://wa.me/918328168339?text=Hello%20Hamza%20Construction,%20I%20am%20inquiring%20about%20a%20construction%20project." rel="noopener noreferrer" target="_blank">
+      <span class="material-symbols-outlined text-lg">chat</span>
+      <span>WhatsApp</span>
+    </a>
+
+    <!-- ESTIMATOR SHORTCUT -->
+    <a class="w-12 h-11 rounded-xl bg-white/10 text-white flex items-center justify-center active:scale-95 transition-transform border border-white/15" href="#estimator" title="Instant Cost Estimator">
+      <span class="material-symbols-outlined text-lg">calculate</span>
+    </a>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
